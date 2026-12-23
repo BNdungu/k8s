@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: checkout-headless
+  namespace: store
+  labels:
+    app: checkout
+spec:
+  clusterIP: None
+  selector:
+    app: checkout
+    version: v1
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: http

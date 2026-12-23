@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout-v2
+  namespace: store
+  labels:
+    app: checkout
+    version: v2
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: checkout
+      version: v2
+  template:
+    metadata:
+      labels:
+        app: checkout
+        version: v2
+    spec:
+      containers:
+        - name: whoami
+          image: traefik/whoami
+          args: ["--port=8080", "--name=checkout-v2"]
+          ports:
+            - name: http
+              containerPort: 8080
